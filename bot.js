@@ -1,12 +1,16 @@
+require("dotenv").config();
 const fs = require("fs");
 const path = require("path");
 const http = require("http");
 const { Bot, Keyboard, InlineKeyboard } = require("grammy");
 
 // ================= SOZLAMALAR =================
-// Render.com da Environment Variable sifatida BOT_TOKEN ni kiriting
-const BOT_TOKEN =
-  process.env.BOT_TOKEN || "9169404886:AAERKCiqmWAoMhLRJTzmQbcu8cfVHDEM7VU";
+const BOT_TOKEN = process.env.BOT_TOKEN;
+
+if (!BOT_TOKEN) {
+  console.error("❌ XATOLIK: .env faylida yoki serverda BOT_TOKEN topilmadi!");
+  process.exit(1);
+}
 
 // Psixologlar (Adminlar)ning Telegram ID raqamlari:
 const PSIXOLOG_IDS = [5691120058, 8441650659, 9166864006];
@@ -205,11 +209,10 @@ bot.on("callback_query:data", async (ctx) => {
     });
 
     await ctx.answerCallbackQuery();
-    await ctx.reply(
-      `✍️ **#${raqam}-suhbatni davom ettirish:**\n\n` +
-        "Psixologga aytmoqchi bo‘lgan keyingi fikrlaringizni yozing (matn yoki ovozli xabar):",
-      { reply_markup: bekorQilishTugma, parse_mode: "Markdown" },
-    );
+    await ctx.reply(`✍️ **#${raqam}-suhbat bo‘yicha doktorga javob yozing:**`, {
+      reply_markup: bekorQilishTugma,
+      parse_mode: "Markdown",
+    });
     return;
   }
 
